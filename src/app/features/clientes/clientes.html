@@ -1,0 +1,55 @@
+<section class="vmt-page" aria-label="Clientes">
+  <h1 class="vmt-page-title">Clientes</h1>
+
+  <div class="vmt-toolbar">
+    <label class="vmt-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" aria-label="Buscar cliente por nombre" placeholder="Buscar cliente por nombre" [(ngModel)]="busqueda" />
+    </label>
+    <div class="vmt-toolbar-end">
+      <span>
+        <strong>{{ contarActivos() }}</strong> activos <span class="vmt-dot">·</span>
+        <strong>{{ contarInactivos() }}</strong> inactivos
+      </span>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Cargando clientes...</p>
+  } @else if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <div class="vmt-table-wrap">
+      <table class="vmt-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo electrónico</th>
+            <th>Teléfono</th>
+            <th class="vmt-status-cell">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of filtrar(); track c.id) {
+            <tr [class.vmt-is-inactive]="!c.active">
+              <td class="vmt-person-name">{{ c.name }}</td>
+              <td class="vmt-email">{{ c.email }}</td>
+              <td>{{ c.phone ?? '-' }}</td>
+              <td class="vmt-status-cell">
+                @if (c.active) {
+                  <span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span>
+                } @else {
+                  <span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">Ⅱ</span> Inactivo</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">No se encontraron clientes.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

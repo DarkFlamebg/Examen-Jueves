@@ -1,0 +1,39 @@
+<section class="vmt-page" aria-label="Configuración">
+  <h1 class="vmt-page-title">Configuración</h1>
+
+  <div class="vmt-toolbar">
+    <h2 class="vmt-section-title">Categorías</h2>
+    <label class="vmt-filter">
+      Estado
+      <select (change)="cambiarFiltro($event)">
+        <option value="todos">Todos</option>
+        <option value="activos">Activos</option>
+        <option value="inactivos">Inactivos</option>
+      </select>
+    </label>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Cargando categorías...</p>
+  } @else if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <div class="vmt-grid">
+      @for (c of filtrar(); track c.id) {
+        <article class="vmt-category-card">
+          <div class="vmt-card-top">
+            <span class="vmt-category-icon" aria-hidden="true">▥</span>
+            @if (c.active) {
+              <span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span>
+            } @else {
+              <span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">Ⅱ</span> Inactivo</span>
+            }
+          </div>
+          <h2>{{ c.name }}</h2>
+        </article>
+      } @empty {
+        <p class="muted">No hay categorías para mostrar.</p>
+      }
+    </div>
+  }
+</section>

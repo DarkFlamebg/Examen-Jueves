@@ -1,0 +1,26 @@
+<main>
+  <h1>Iniciar sesión</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="ingresar()">
+    <label>
+      Correo
+      <input type="email" placeholder="correo@ejemplo.com" formControlName="email" />
+    </label>
+    @if (formulario.controls.email.touched && formulario.controls.email.invalid) {
+      <p class="error">Ingresa un correo válido</p>
+    }
+
+    <label>
+      Contraseña
+      <input type="password" formControlName="password" />
+    </label>
+
+    <button type="submit" [disabled]="formulario.invalid || loading()">
+      {{ loading() ? 'Ingresando...' : 'Ingresar' }}
+    </button>
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+  </form>
+</main>

@@ -1,0 +1,67 @@
+<section class="vmt-page" aria-label="Productos">
+  <h1 class="vmt-page-title">Productos</h1>
+
+  <div class="vmt-toolbar">
+    <label class="vmt-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" aria-label="Buscar producto" placeholder="Buscar producto" [(ngModel)]="busqueda" />
+    </label>
+    <div class="vmt-toolbar-end">
+      <button type="button" class="vmt-primary">+ Nuevo producto</button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Cargando productos...</p>
+  } @else if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <div class="vmt-grid">
+      @for (p of filtrar(); track p.id) {
+        <article class="vmt-product-card">
+          <div class="vmt-product-image">
+            @if (p.image_path) {
+              <img [src]="imagenUrl(p.image_path)" [alt]="p.name" />
+            } @else {
+              <span class="vmt-image-placeholder">Imagen del producto</span>
+            }
+          </div>
+
+          <div class="vmt-product-body">
+            <div class="vmt-card-top">
+              <span class="vmt-meta">{{ nombreCategoria(p.category_id) }}</span>
+              @if (p.active) {
+                <span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span>
+              } @else {
+                <span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">✕</span> Inactivo</span>
+              }
+            </div>
+
+            <h2>{{ p.name }}</h2>
+
+            <div class="vmt-product-stats">
+              <div>
+                <span class="vmt-meta">Precio</span>
+                <strong class="vmt-price">{{ p.price | currency: 'USD' }}</strong>
+              </div>
+              <div class="vmt-stock">
+                <span class="vmt-meta">Disponibilidad</span>
+                @if (p.stock === 0) {
+                  <span class="vmt-badge vmt-badge--warning"><span aria-hidden="true">!</span> Agotado</span>
+                } @else {
+                  <span>{{ p.stock }} unidades</span>
+                }
+              </div>
+            </div>
+
+            <button type="button" class="vmt-primary vmt-detail-button" [disabled]="!p.active">
+              Ver detalle <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      } @empty {
+        <p class="muted">No se encontraron productos.</p>
+      }
+    </div>
+  }
+</section>
